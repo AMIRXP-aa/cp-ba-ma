@@ -1,0 +1,633 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d16">
+<title>سی‌پی با ما | فروشگاه رسمی</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+
+:root{
+ --bg:#090d16;
+ --panel:#111a29;
+ --panel2:#172438;
+ --blue:#4e9eff;
+ --cyan:#65d5ed;
+ --text:#f4f7fc;
+ --muted:#91a0b6;
+ --line:#25354b;
+}
+
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Vazirmatn,Tahoma,sans-serif;
+}
+
+a{text-decoration:none;color:inherit}
+button,input{font-family:inherit}
+
+.topbar{
+ height:65px;
+ border-bottom:1px solid #202b3d;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 6%;
+ background:#0b111c;
+}
+
+.brand{
+ font-size:21px;
+ font-weight:900;
+ letter-spacing:-1px;
+}
+
+.brand span{color:var(--cyan)}
+
+.status{
+ font-size:11px;
+ color:#a5b4c9;
+ display:flex;
+ align-items:center;
+ gap:8px;
+}
+
+.dot{
+ width:8px;height:8px;
+ border-radius:50%;
+ background:#36ce91;
+ box-shadow:0 0 10px #36ce91;
+}
+
+.container{
+ max-width:1100px;
+ margin:auto;
+ padding:25px 17px 60px;
+}
+
+.hero{
+ min-height:270px;
+ border:1px solid #2b4563;
+ border-radius:20px;
+ overflow:hidden;
+ position:relative;
+ display:flex;
+ align-items:center;
+ background:
+ radial-gradient(ellipse at 10% 80%,#15516a 0%,transparent 42%),
+ linear-gradient(110deg,#142c48,#101b30 65%,#101827);
+ padding:35px;
+}
+
+.hero:after{
+ content:"CP";
+ position:absolute;
+ left:25px;
+ top:15px;
+ font-size:150px;
+ font-weight:900;
+ color:#ffffff08;
+ direction:ltr;
+}
+
+.hero-content{position:relative;z-index:2}
+
+.hero-label{
+ color:var(--cyan);
+ font-size:12px;
+ font-weight:700;
+ letter-spacing:2px;
+}
+
+.hero h1{
+ font-size:clamp(27px,5vw,43px);
+ margin:13px 0 8px;
+ font-weight:900;
+}
+
+.hero p{
+ color:#b5c5d9;
+ font-size:13px;
+ line-height:2;
+ max-width:480px;
+}
+
+.hero-btn{
+ display:inline-block;
+ background:#58b7d4;
+ color:#061521;
+ padding:12px 23px;
+ border-radius:8px;
+ font-size:13px;
+ font-weight:800;
+ margin-top:12px;
+}
+
+.features{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:12px;
+ margin:22px 0 35px;
+}
+
+.feature{
+ background:#101a29;
+ border:1px solid var(--line);
+ border-radius:12px;
+ padding:16px 10px;
+ text-align:center;
+}
+
+.feature strong{
+ display:block;
+ font-size:13px;
+ margin-bottom:5px;
+}
+
+.feature small{
+ color:var(--muted);
+ font-size:10px;
+}
+
+.heading{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ margin-bottom:17px;
+}
+
+.heading h2{
+ font-size:20px;
+ margin:0;
+}
+
+.heading small{
+ color:var(--muted);
+ font-size:11px;
+}
+
+.search{
+ width:100%;
+ height:49px;
+ background:#111a29;
+ border:1px solid #2b3c53;
+ border-radius:10px;
+ padding:0 16px;
+ color:white;
+ outline:none;
+ font-size:13px;
+ margin-bottom:20px;
+}
+
+.search:focus{border-color:var(--blue)}
+
+.products{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:14px;
+}
+
+.product{
+ position:relative;
+ background:linear-gradient(145deg,#17263b,#101927);
+ border:1px solid #2a3d55;
+ border-radius:14px;
+ padding:20px 14px 15px;
+ text-align:center;
+ transition:.25s;
+ overflow:hidden;
+}
+
+.product:hover{
+ transform:translateY(-5px);
+ border-color:#57bce0;
+ box-shadow:0 10px 30px #0005;
+}
+
+.product:before{
+ content:"";
+ position:absolute;
+ top:0;right:15%;
+ width:70%;
+ height:1px;
+ background:linear-gradient(90deg,transparent,#64c9eb,transparent);
+}
+
+.product-top{
+ color:#8498b2;
+ font-size:10px;
+ margin-bottom:12px;
+}
+
+.cp-number{
+ font-size:25px;
+ font-weight:900;
+ direction:ltr;
+ color:#fff;
+}
+
+.cp-unit{
+ color:#65cce7;
+ font-size:12px;
+ font-weight:800;
+ margin-top:2px;
+}
+
+.product-divider{
+ border-top:1px solid #2b3b50;
+ margin:17px 0 13px;
+}
+
+.price-title{
+ font-size:10px;
+ color:#8799b2;
+ margin-bottom:5px;
+}
+
+.price{
+ font-size:14px;
+ font-weight:800;
+ color:#9cc8ff;
+ white-space:nowrap;
+}
+
+.currency{
+ font-size:10px;
+ color:#94a3b8;
+ margin-top:3px;
+}
+
+.buy{
+ display:block;
+ margin-top:17px;
+ background:linear-gradient(100deg,#327bd5,#4fa8ed);
+ color:white;
+ border-radius:8px;
+ padding:11px 5px;
+ font-size:12px;
+ font-weight:800;
+ transition:.2s;
+}
+
+.buy:hover{
+ background:linear-gradient(100deg,#4695ef,#62c4e7);
+}
+
+.buy:active{transform:scale(.97)}
+
+.popular{
+ position:absolute;
+ top:10px;
+ right:10px;
+ background:#244f66;
+ color:#8ee4f2;
+ font-size:9px;
+ padding:4px 8px;
+ border-radius:5px;
+}
+
+.empty{
+ display:none;
+ text-align:center;
+ padding:35px;
+ color:var(--muted);
+ background:#111a29;
+ border-radius:12px;
+}
+
+.support{
+ margin-top:40px;
+ background:linear-gradient(110deg,#142c43,#152036);
+ border:1px solid #304963;
+ border-radius:16px;
+ padding:27px 20px;
+ text-align:center;
+}
+
+.support h2{font-size:20px}
+.support p{
+ color:#aabbd0;
+ font-size:12px;
+ line-height:2;
+}
+
+.support-btn{
+ display:inline-block;
+ background:#259bcb;
+ padding:12px 28px;
+ border-radius:8px;
+ color:white;
+ font-size:13px;
+ font-weight:800;
+ margin-top:10px;
+}
+
+footer{
+ border-top:1px solid #202b3d;
+ padding:25px 15px;
+ text-align:center;
+ color:#718198;
+ font-size:11px;
+ line-height:2;
+}
+
+@media(max-width:850px){
+ .products{grid-template-columns:repeat(3,1fr)}
+}
+
+@media(max-width:600px){
+ .topbar{padding:0 17px}
+ .container{padding:18px 13px 40px}
+ .hero{padding:25px 20px;min-height:245px}
+ .hero:after{font-size:100px;left:8px}
+ .features{gap:7px}
+ .feature{padding:13px 5px}
+ .feature strong{font-size:11px}
+ .feature small{font-size:9px}
+ .products{grid-template-columns:repeat(2,1fr);gap:10px}
+ .product{padding:18px 9px 13px}
+ .cp-number{font-size:23px}
+ .price{font-size:13px}
+ .heading h2{font-size:17px}
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+ <div class="brand">سی‌پی <span>با ما</span></div>
+ <div class="status">
+  <span class="dot"></span>
+  فروشگاه آنلاین
+ </div>
+</header>
+
+<main class="container">
+
+ <section class="hero">
+  <div class="hero-content">
+   <div class="hero-label">CP BA MA STORE</div>
+   <h1>دنیای سی‌پی<br>اینجاست.</h1>
+   <p>
+    بسته موردنظرت را انتخاب کن، قیمت را ببین و
+    برای ثبت سفارش مستقیم با پشتیبانی ارتباط بگیر.
+   </p>
+   <a href="#products" class="hero-btn">مشاهده بسته‌ها</a>
+  </div>
+ </section>
+
+ <section class="features">
+  <div class="feature">
+   <strong>تنوع بسته‌ها</strong>
+   <small>۱۴ بسته مختلف سی‌پی</small>
+  </div>
+  <div class="feature">
+   <strong>ثبت سفارش</strong>
+   <small>ارتباط مستقیم با پشتیبانی</small>
+  </div>
+  <div class="feature">
+   <strong>قیمت‌های روز</strong>
+   <small>مشاهده لیست قیمت</small>
+  </div>
+ </section>
+
+ <section id="products">
+
+  <div class="heading">
+   <h2>بسته‌های سی‌پی</h2>
+   <small>۱۴ محصول</small>
+  </div>
+
+  <input
+   class="search"
+   id="search"
+   type="search"
+   placeholder="جست‌وجوی تعداد سی‌پی..."
+   oninput="filterProducts()"
+  >
+
+  <div class="products" id="productList">
+
+   <article class="product">
+    <div class="product-top">STANDARD PACKAGE</div>
+    <div class="cp-number">80</div>
+    <div class="cp-unit">CALL OF DUTY POINTS</div>
+    <div class="product-divider"></div>
+    <div class="price-title">قیمت محصول</div>
+    <div class="price">۲۵۲,۸۹۰</div>
+    <div class="currency">تومان</div>
+    <a class="buy" href="https://rubika.ir/ID_amirxp" target="_blank">خرید بسته</a>
+   </article>
+
+   <article class="product">
+    <div class="product-top">STANDARD PACKAGE</div>
+    <div class="cp-number">160</div>
+    <div class="cp-unit">CALL OF DUTY POINTS</div>
+    <div class="product-divider"></div>
+    <div class="price-title">قیمت محصول</div>
+    <div class="price">۵۰۵,۸۹۰</div>
+    <div class="currency">تومان</div>
+    <a class="buy" href="https://rubika.ir/ID_amirxp" target="_blank">خرید بسته</a>
+   </article>
+
+   <article class="product">
+    <div class="product-top">STANDARD PACKAGE</div>
+    <div class="cp-number">240</div>
+    <div class="cp-unit">CALL OF DUTY POINTS</div>
+    <div class="product-divider"></div>
+    <div class="price-title">قیمت محصول</div>
+    <div class="price">۷۵۸,۸۹۰</div>
+    <div class="currency">تومان</div>
+    <a class="buy" href="https://rubika.ir/ID_amirxp" target="_blank">خرید بسته</a>
+   </article>
+
+   <article class="product">
+    <div class="product-top">STANDARD PACKAGE</div>
+    <div class="cp-number">320</div>
+    <div class="cp-unit">CALL OF DUTY POINTS</div>
+    <div class="product-divider"></div>
+    <div class="price-title">قیمت محصول</div>
+    <div class="price">۱,۰۱۱,۸۹۰</div>
+    <div class="currency">تومان</div>
+    <a class="buy" href="https://rubika.ir/ID_amirxp" target="_blank">خرید بسته</a>
+   </article>
+
+   <article class="product">
+    <div class="product-top">STANDARD PACKAGE</div>
+    <div class="cp-number">400</div>
+    <div class="cp-unit">CALL OF DUTY POINTS</div>
+    <div class="product-divider"></div>
+    <div class="price-title">قیمت محصول</div>
+    <div class="price">۱,۲۶۴,۸۹۰</div>
+    <div class="currency">تومان</div>
+    <a class="buy" href="https://rubika.ir/ID_amirxp" target="_blank">خرید بسته</a>
+   </article>
+
+   <article class="product">
+    <div class="product-top">STANDARD PACKAGE</div>
+    <div class="cp-number">480</div>
+    <div class="cp-unit">CALL OF DUTY POINTS</div>
+    <div class="product-divider"></div>
+    <div class="price-title">قیمت محصول</div>
+    <div class="price">۱,۵۱۷,۸۹۰</div>
+    <div class="currency">تومان</div>
+    <a class="buy" href="https://rubika.ir/ID_amirxp" target="_blank">خرید بسته</a>
+   </article>
+
+   <article class="product">
+    <div class="product-top">SPECIAL PACKAGE</div>
+    <div class="cp-number">580</div>
+    <div class="cp-unit">CALL OF DUTY POINTS</div>
+    <div class="product-divider"></div>
+    <div class="price-title">قیمت محصول</div>
+    <div class="price">۲,۰۴۱,۴۹۰</div>
+    <div class="currency">تومان</div>
+    <a class="buy" href="https://rubika.ir/ID_amirxp" target="_blank">خرید بسته</a>
+   </article>
+
+   <article class="product">
+    <div class="product-top">SPECIAL PACKAGE</div>
+    <div class="cp-number">660</div>
+    <div class="cp-unit">CALL OF DUTY POINTS</div>
+    <div class="product-divider"></div>
+    <div class="price-title">قیمت محصول</div>
+    <div class="price">۲,۳۰۹,۸۹۰</div>
+    <div class="currency">تومان</div>
+    <a class="buy" href="https://rubika.ir/ID_amirxp" target="_blank">خرید بسته</a>
+   </article>
+
+   <article class="product">
+    <div class="product-top">ADVANCED PACKAGE</div>
+    <div class="cp-number">1120</div>
+    <div class="cp-unit">CALL OF DUTY POINTS</div>
+    <div class="product-divider"></div>
+    <div class="price-title">قیمت محصول</div>
+    <div class="price">۳,۵۴۸,۴۹۰</div>
+    <div class="currency">تومان</div>
+    <a class="buy" href="https://rubika.ir/ID_amirxp" target="_blank">خرید بسته</a>
+   </article>
+
+   <article class="product">
+    <div class="product-top">ADVANCED PACKAGE</div>
+    <div class="cp-number">1300</div>
+    <div class="cp-unit">CALL OF DUTY POINTS</div>
+    <div class="product-divider"></div>
+    <div class="price-title">قیمت محصول</div>
+    <div class="price">۴,۲۸۹,۸۹۰</div>
+    <div class="currency">تومان</div>
+    <a class="buy" href="https://rubika.ir/ID_amirxp" target="_blank">خرید بسته</a>
+   </article>
+
+   <article class="product">
+    <div class="popular">پکیج ویژه</div>
+    <div class="product-top">PREMIUM PACKAGE</div>
+    <div class="cp-number">5000</div>
+    <div class="cp-unit">CALL OF DUTY POINTS</div>
+    <div class="product-divider"></div>
+    <div class="price-title">قیمت محصول</div>
+    <div class="price">۱۴,۲۹۹,۸۹۰</div>
+    <div class="currency">تومان</div>
+    <a class="buy" href="https://rubika.ir/ID_amirxp" target="_blank">خرید بسته</a>
+   </article>
+
+   <article class="product">
+    <div class="popular">پکیج ویژه</div>
+    <div class="product-top">PREMIUM PACKAGE</div>
+    <div class="cp-number">5880</div>
+    <div class="cp-unit">CALL OF DUTY POINTS</div>
+    <div class="product-divider"></div>
+    <div class="price-title">قیمت محصول</div>
+    <div class="price">۱۶,۹۳۹,۸۹۰</div>
+    <div class="currency">تومان</div>
+    <a class="buy" href="https://rubika.ir/ID_amirxp" target="_blank">خرید بسته</a>
+   </article>
+
+   <article class="product">
+    <div class="popular">پکیج ویژه</div>
+    <div class="product-top">PREMIUM PACKAGE</div>
+    <div class="cp-number">7400</div>
+    <div class="cp-unit">CALL OF DUTY POINTS</div>
+    <div class="product-divider"></div>
+    <div class="price-title">قیمت محصول</div>
+    <div class="price">۲۱,۲۲۹,۸۹۰</div>
+    <div class="currency">تومان</div>
+    <a class="buy" href="https://rubika.ir/ID_amirxp" target="_blank">خرید بسته</a>
+   </article>
+
+   <article class="product">
+    <div class="popular">پکیج ویژه</div>
+    <div class="product-top">PREMIUM PACKAGE</div>
+    <div class="cp-number">10800</div>
+    <div class="cp-unit">CALL OF DUTY POINTS</div>
+    <div class="product-divider"></div>
+    <div class="price-title">قیمت محصول</div>
+    <div class="price">۲۸,۴۸۹,۸۹۰</div>
+    <div class="currency">تومان</div>
+    <a class="buy" href="https://rubika.ir/ID_amirxp" target="_blank">خرید بسته</a>
+   </article>
+
+  </div>
+
+  <div class="empty" id="empty">بسته‌ای با این تعداد پیدا نشد.</div>
+
+ </section>
+
+ <section class="support">
+  <h2>ثبت سفارش و پشتیبانی</h2>
+  <p>
+   برای ثبت سفارش و دریافت اطلاعات بیشتر،
+   از طریق صفحه پشتیبانی روبیکا با ما در ارتباط باشید.
+  </p>
+  <a class="support-btn"
+     href="https://rubika.ir/ID_amirxp"
+     target="_blank">
+    ارتباط با پشتیبانی
+  </a>
+  <p dir="ltr">@ID_amirxp</p>
+ </section>
+
+</main>
+
+<footer>
+ فروشگاه سی‌پی با ما
+ <br>
+ تمامی حقوق این وب‌سایت محفوظ است.
+ <br>
+ قیمت‌ها ممکن است تغییر کنند.
+</footer>
+
+<script>
+function filterProducts(){
+ const input=document.getElementById("search").value
+ .replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+ .replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d))
+ .trim();
+
+ const cards=document.querySelectorAll(".product");
+ let count=0;
+
+ cards.forEach(card=>{
+  const number=card.querySelector(".cp-number").textContent;
+  const fa=number.replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+  const match=number.includes(input)||fa.includes(input);
+  card.style.display=match?"":"none";
+  if(match)count++;
+ });
+
+ document.getElementById("empty").style.display=
+ count===0?"block":"none";
+}
+</script>
+
+</body>
+</html>
